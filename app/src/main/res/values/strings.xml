@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixel Saga</string>
+
+    <string name="title_continue">Lanjutkan</string>
+    <string name="title_new_character">Karakter baru</string>
+
+    <string name="creator_title">Siapa kamu?</string>
+    <string name="creator_name_label">Nama</string>
+    <string name="creator_default_name">Pengelana</string>
+    <string name="creator_skin">Kulit</string>
+    <string name="creator_hair_style">Gaya rambut</string>
+    <string name="creator_hair_color">Warna rambut</string>
+    <string name="creator_outfit_style">Gaya baju</string>
+    <string name="creator_outfit_color">Warna baju</string>
+    <string name="creator_start">Mulai petualangan</string>
+    <string name="creator_back">Kembali</string>
+
+    <string name="hud_gold">Emas %1$d</string>
+    <string name="hud_menu">Menu</string>
+    <string name="btn_attack">Serang</string>
+    <string name="btn_dash">Lari</string>
+    <string name="btn_skill">Nova</string>
+    <string name="notice_defeated">Kamu kalah. Kamu terbangun di desa dan kehilangan sebagian emas.</string>
+</resources>
