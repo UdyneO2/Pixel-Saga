@@ -16,36 +16,36 @@ Action RPG real-time 2D pixel art untuk Android, package `com.udyneos.pixelsaga`
 ## Daftar task
 
 ### Phase 1: Inti
-- [ ] T1: Kerangka proyek Gradle + CI GitHub Actions
-- [ ] T2: Generator dunia prosedural per chunk
-- [ ] T3: Sprite store dan sprite sementara
-- [ ] T4: Game loop, kamera, renderer
-- [ ] T5: Kontrol sentuh (joystick, serang, dash, skill)
-- [ ] T6: Combat dasar: musuh slime, damage, knockback, respawn
-- [ ] T7: Kustomisasi karakter dan penyimpanan lokal
+- [x] T1: Kerangka proyek Gradle + CI GitHub Actions
+- [x] T2: Generator dunia prosedural per chunk
+- [x] T3: Sprite store dan sprite sementara
+- [x] T4: Game loop, kamera, renderer
+- [x] T5: Kontrol sentuh (joystick, serang, dash, skill)
+- [x] T6: Combat dasar: musuh slime, damage, knockback, respawn
+- [x] T7: Kustomisasi karakter dan penyimpanan lokal
 
 ### Checkpoint: Inti
-- [ ] CI membangun debug APK tanpa error
+- [ ] CI membangun debug APK tanpa error (belum diverifikasi, build pertama di GitHub Actions)
 - [ ] Pemain bisa membuat karakter, berjalan di kota, keluar ke wilayah liar, melawan slime, dan respawn saat kalah
 
 ### Phase 2: Progres
-- [ ] T8: Level, XP, stat
-- [ ] T9: Equipment dan inventori
-- [ ] T10: Skill tree dan 12 skill
-- [ ] T11: Empat biome dan 10 jenis musuh
-- [ ] T12: Empat boss
-- [ ] T13: NPC, dialog, main quest, side quest
-- [ ] T14: Save lokal lengkap
+- [x] T8: Level, XP, stat
+- [x] T9: Equipment dan inventori
+- [x] T10: Skill tree dan 12 skill
+- [x] T11: Empat biome dan 10 jenis musuh
+- [x] T12: Empat boss
+- [x] T13: NPC, dialog, main quest, side quest
+- [x] T14: Save lokal lengkap
 
 ### Checkpoint: Progres
 - [ ] Main quest bisa ditamatkan dari awal sampai boss terakhir
 
 ### Phase 3: Cloud + Polish
-- [ ] T15: Login Google (Credential Manager) + mode tamu
-- [ ] T16: Apps Script: verifikasi token, simpan save, leaderboard
-- [ ] T17: Layar leaderboard dan sinkronisasi save
-- [ ] T18: Audio CC0 (SFX dan musik)
-- [ ] T19: Optimasi, pengaturan, release APK
+- [x] T15: Login Google (Credential Manager) + mode tamu
+- [x] T16: Apps Script: verifikasi token, simpan save, leaderboard
+- [x] T17: Layar leaderboard dan sinkronisasi save
+- [x] T18: Audio CC0 (SFX dan musik)
+- [x] T19: Optimasi, pengaturan, release APK
 
 ### Checkpoint: Selesai
 - [ ] Semua kriteria penerimaan terpenuhi, siap rilis

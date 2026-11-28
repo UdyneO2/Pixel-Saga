@@ -37,6 +37,12 @@ class SpriteStore(private val context: Context) {
         return cache.getOrPut(key) { makePlayer(a, frame and 1) }
     }
 
+    /** Sprite musuh dan boss. template: 0 gumpalan, 1 humanoid, 2 berkaki empat, 3 laba-laba, 4 kelelawar. */
+    fun enemy(template: Int, body: Int, dark: Int, frame: Int): Bitmap {
+        val key = "enemy_${template}_${body.toUInt().toString(16)}_${dark.toUInt().toString(16)}_${frame and 1}"
+        return cache.getOrPut(key) { makeEnemy(template, body, dark, frame and 1) }
+    }
+
     // ---- penggambar sprite sementara ----
 
     private fun bmp(): Bitmap = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888)
@@ -125,6 +131,77 @@ class SpriteStore(private val context: Context) {
         b.rect(6, 9 + squash, 1, 2, 0xFF1B2A1E.toInt())
         b.rect(9, 9 + squash, 1, 2, 0xFF1B2A1E.toInt())
         b.rect(5, 8 + squash, 2, 1, 0xFFB9F5C1.toInt())
+        return b
+    }
+
+    private fun makeEnemy(template: Int, body: Int, dark: Int, frame: Int): Bitmap {
+        val b = bmp()
+        val eye = 0xFF1B1B1B.toInt()
+        val glow = 0xFFFFE066.toInt()
+        val red = 0xFFFF5A5A.toInt()
+        when (template) {
+            1 -> { // humanoid
+                val lift = if (frame == 0) 0 else 1
+                b.rect(5, 2, 6, 5, body)
+                b.rect(6, 4, 1, 1, glow)
+                b.rect(9, 4, 1, 1, glow)
+                b.rect(4, 7, 8, 5, dark)
+                b.rect(3, 7 + lift, 1, 4, body)
+                b.rect(12, 7 + (1 - lift), 1, 4, body)
+                b.rect(5, 12, 2, 3 - lift, dark)
+                b.rect(9, 12, 2, 2 + lift, dark)
+            }
+            2 -> { // berkaki empat
+                val lift = if (frame == 0) 0 else 1
+                b.rect(2, 7, 9, 4, body)
+                b.rect(10, 5, 4, 4, body)
+                b.rect(11, 4, 1, 1, dark)
+                b.rect(13, 4, 1, 1, dark)
+                b.rect(13, 6, 1, 1, eye)
+                b.rect(0, 6, 3, 2, dark)
+                b.rect(3, 11, 2, 3 - lift, dark)
+                b.rect(6, 11, 2, 2 + lift, dark)
+                b.rect(9, 11, 2, 3 - lift, dark)
+                b.rect(12, 9, 1, 2 + lift, dark)
+            }
+            3 -> { // laba-laba atau kalajengking
+                val lift = if (frame == 0) 0 else 1
+                b.rect(5, 6, 6, 5, body)
+                b.rect(4, 7, 1, 3, dark)
+                b.rect(11, 7, 1, 3, dark)
+                for (k in 0 until 3) {
+                    b.rect(1, 6 + k * 2 + lift, 4, 1, dark)
+                    b.rect(11, 6 + k * 2 + (1 - lift), 4, 1, dark)
+                }
+                b.rect(6, 7, 1, 1, red)
+                b.rect(9, 7, 1, 1, red)
+            }
+            4 -> { // kelelawar
+                val up = frame == 0
+                b.rect(7, 6, 2, 4, body)
+                b.rect(7, 4, 1, 2, dark)
+                b.rect(8, 4, 1, 2, dark)
+                if (up) {
+                    b.rect(2, 4, 5, 2, dark)
+                    b.rect(9, 4, 5, 2, dark)
+                } else {
+                    b.rect(2, 7, 5, 2, dark)
+                    b.rect(9, 7, 5, 2, dark)
+                }
+                b.rect(7, 7, 1, 1, red)
+                b.rect(8, 7, 1, 1, red)
+            }
+            else -> { // gumpalan
+                val squash = frame
+                b.rect(4, 7 + squash, 8, 6 - squash, body)
+                b.rect(3, 9 + squash, 10, 4 - squash, body)
+                b.rect(5, 6 + squash, 6, 1, body)
+                b.rect(3, 12, 10, 1, dark)
+                b.rect(6, 9 + squash, 1, 2, eye)
+                b.rect(9, 9 + squash, 1, 2, eye)
+                b.rect(5, 8 + squash, 2, 1, 0xFFFFFFFF.toInt() and 0x99FFFFFF.toInt())
+            }
+        }
         return b
     }
 

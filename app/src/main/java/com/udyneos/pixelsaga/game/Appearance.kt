@@ -1,6 +1,7 @@
 package com.udyneos.pixelsaga.game
 
 import android.content.Context
+import org.json.JSONObject
 
 data class Appearance(
     val name: String = "",
@@ -19,7 +20,7 @@ data class Appearance(
     }
 }
 
-/** Penyimpanan lokal sederhana untuk Phase 1: karakter, seed, emas. */
+/** Penyimpanan lokal: karakter, seed dunia, dan seluruh progres pemain sebagai JSON. */
 class SaveStore(context: Context) {
     private val prefs = context.getSharedPreferences("pixelsaga_save", Context.MODE_PRIVATE)
 
@@ -51,12 +52,54 @@ class SaveStore(context: Context) {
     }
 
     fun newWorld() {
-        prefs.edit().putLong("seed", System.nanoTime() and 0xFFFFFFFFL).putInt("gold", 0).apply()
+        prefs.edit().putLong("seed", System.nanoTime() and 0xFFFFFFFFL).remove("state").apply()
     }
 
-    var gold: Int
-        get() = prefs.getInt("gold", 0)
-        set(v) {
-            prefs.edit().putInt("gold", v).apply()
-        }
+    fun loadState(): PlayerState = PlayerState.fromJson(prefs.getString("state", null))
+
+    fun saveState(state: PlayerState) {
+        prefs.edit().putString("state", state.toJson()).apply()
+    }
+
+    /** Paket yang diunggah ke cloud: penampilan, seed dunia, dan progres. */
+    fun exportAll(): String {
+        val a = loadAppearance()
+        return JSONObject()
+            .put("name", a.name).put("skin", a.skin)
+            .put("hairStyle", a.hairStyle).put("hairColor", a.hairColor)
+            .put("outfitStyle", a.outfitStyle).put("outfitColor", a.outfitColor)
+            .put("seed", seed())
+            .put("state", loadState().toJson())
+            .toString()
+    }
+
+    fun importAll(json: String) {
+        val o = JSONObject(json)
+        saveAppearance(
+            Appearance(
+                name = o.optString("name", ""),
+                skin = o.optInt("skin", 1),
+                hairStyle = o.optInt("hairStyle", 0),
+                hairColor = o.optInt("hairColor", 0),
+                outfitStyle = o.optInt("outfitStyle", 0),
+                outfitColor = o.optInt("outfitColor", 0),
+            ),
+        )
+        prefs.edit()
+            .putLong("seed", o.optLong("seed", seed()))
+            .putString("state", o.optString("state", ""))
+            .apply()
+    }
+
+    var sfxOn: Boolean
+        get() = prefs.getBoolean("sfxOn", true)
+        set(v) { prefs.edit().putBoolean("sfxOn", v).apply() }
+
+    var musicOn: Boolean
+        get() = prefs.getBoolean("musicOn", true)
+        set(v) { prefs.edit().putBoolean("musicOn", v).apply() }
+
+    var fpsMode: Boolean
+        get() = prefs.getBoolean("fpsMode", false)
+        set(v) { prefs.edit().putBoolean("fpsMode", v).apply() }
 }

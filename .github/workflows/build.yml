@@ -24,7 +24,22 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Siapkan keystore rilis (opsional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PS_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "PS_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
+
       - name: Build debug dan release
+        env:
+          PS_WEB_CLIENT_ID: ${{ secrets.PS_WEB_CLIENT_ID }}
+          PS_SCRIPT_URL: ${{ secrets.PS_SCRIPT_URL }}
+          PS_KEYSTORE_PASSWORD: ${{ secrets.PS_KEYSTORE_PASSWORD }}
+          PS_KEY_ALIAS: ${{ secrets.PS_KEY_ALIAS }}
+          PS_KEY_PASSWORD: ${{ secrets.PS_KEY_PASSWORD }}
         run: gradle assembleDebug assembleRelease --no-daemon
 
       - name: Ganti nama APK

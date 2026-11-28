@@ -14,11 +14,14 @@ Action RPG real-time 2D pixel art untuk Android. Package `com.udyneos.pixelsaga`
 - Teks dalam game berbahasa Indonesia, string di `strings.xml`
 
 ## Phase
-1. Inti (selesai di versi ini): proyek, dunia prosedural, kontrol, combat dasar, kustomisasi karakter, CI
-2. Progres: level, equipment, skill tree, biome, musuh, boss, NPC, quest
-3. Cloud + Polish: login Google, leaderboard, cloud save, audio, optimasi
+1. Inti (v0.1.0): proyek, dunia prosedural, kontrol, combat dasar, kustomisasi karakter, CI
+2. Progres (v0.2.0, versi ini): level, equipment, skill tree, 4 biome, 10 musuh, 4 boss, NPC, quest, save lengkap
+3. Cloud + Polish (v0.3.0, versi ini): login Google, leaderboard, cloud save, audio, tanda tangan rilis. Panduan di `SETUP_CLOUD.md`
 
 Rincian task ada di `tasks/plan.md` dan `tasks/todo.md`.
+
+## Kamera
+Tombol "Kamera" di HUD berpindah antara tampilan dari atas dan first-person (raycasting di atas peta tile yang sama). Di first-person, joystick kiri bergerak relatif arah pandang (atas maju, kiri/kanan menggeser) dan menoleh dengan menggeser jari di sisi kanan layar. Pilihan kamera tersimpan. Dinding memakai tekstur sprite tile yang sama, jadi PNG pengganti di `assets/sprites/` ikut berlaku.
 
 ## Build
 Push tag `v*` (misalnya `v0.1.0`) dan GitHub Actions membuat `PixelSaga-debug.apk` dan `PixelSaga-release.apk`. Workflow juga bisa dijalankan manual.

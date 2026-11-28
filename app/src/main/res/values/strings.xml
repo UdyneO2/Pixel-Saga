@@ -18,8 +18,70 @@
 
     <string name="hud_gold">Emas %1$d</string>
     <string name="hud_menu">Menu</string>
+    <string name="hud_camera">Kamera</string>
     <string name="btn_attack">Serang</string>
     <string name="btn_dash">Lari</string>
     <string name="btn_skill">Nova</string>
     <string name="notice_defeated">Kamu kalah. Kamu terbangun di desa dan kehilangan sebagian emas.</string>
+
+    <string name="hud_level">Lv %1$d</string>
+    <string name="hud_objective">%1$s (%2$d langkah)</string>
+    <string name="btn_talk">Bicara</string>
+    <string name="btn_swap">Ganti</string>
+    <string name="dialog_next">Lanjut</string>
+
+    <string name="tab_items">Barang</string>
+    <string name="tab_skills">Skill</string>
+    <string name="tab_quests">Misi</string>
+    <string name="menu_close">Tutup</string>
+    <string name="menu_exit">Keluar ke judul</string>
+    <string name="menu_stats">Serangan %1$d, pertahanan %2$d, nyawa %3$d</string>
+    <string name="menu_xp">Level %1$d, XP %2$d/%3$d</string>
+    <string name="menu_points">Poin skill: %1$d</string>
+    <string name="item_atk">Serangan +%1$d</string>
+    <string name="item_def">Pertahanan +%1$d</string>
+    <string name="item_equip">Pakai</string>
+    <string name="item_equipped">Dipakai</string>
+    <string name="skill_unlock">Buka (1 poin)</string>
+    <string name="skill_need">Butuh %1$s</string>
+    <string name="skill_choose">Pilih</string>
+    <string name="skill_chosen">Dipilih</string>
+    <string name="skill_passive">Pasif</string>
+    <string name="skill_cooldown">Jeda %1$d detik</string>
+    <string name="quest_main">Misi utama</string>
+    <string name="quest_side">Misi sampingan</string>
+    <string name="quest_progress">%1$s (%2$d/%3$d)</string>
+    <string name="quest_done">%1$s (selesai)</string>
+    <string name="quest_none">Belum ada misi sampingan.</string>
+
+    <string name="shop_title">Toko Sari</string>
+    <string name="shop_buy">Beli %1$d</string>
+    <string name="shop_owned">Dimiliki</string>
+
+    <string name="notice_levelup">Naik ke level %1$d. Poin skill bertambah.</string>
+    <string name="notice_item">Mendapat %1$s</string>
+    <string name="notice_boss">%1$s tumbang.</string>
+    <string name="notice_side_done">Misi %1$s selesai.</string>
+
+    <string name="title_signin">Masuk dengan Google</string>
+    <string name="title_signed_in">Halo, %1$s</string>
+    <string name="title_signout">Keluar akun</string>
+    <string name="title_leaderboard">Papan skor</string>
+    <string name="title_guest_note">Cloud belum disiapkan. Kamu bermain sebagai tamu.</string>
+    <string name="cloud_syncing">Menghubungkan ke cloud...</string>
+    <string name="cloud_synced">Progres tersinkron.</string>
+    <string name="cloud_restored">Progres dipulihkan dari cloud.</string>
+    <string name="cloud_failed">Gagal terhubung. Progres tetap aman di perangkat.</string>
+    <string name="cloud_signin_failed">Login dibatalkan atau gagal.</string>
+
+    <string name="lb_title">Papan skor</string>
+    <string name="lb_loading">Memuat...</string>
+    <string name="lb_empty">Belum ada skor.</string>
+    <string name="lb_failed">Papan skor tidak bisa dimuat.</string>
+    <string name="lb_row">%1$d. %2$s  Lv %3$d  Boss %4$d/4  %5$d</string>
+
+    <string name="settings_sfx">Suara: %1$s</string>
+    <string name="settings_music">Musik: %1$s</string>
+    <string name="settings_on">nyala</string>
+    <string name="settings_off">mati</string>
 </resources>

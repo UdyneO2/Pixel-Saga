@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="item_names">
+        <item>Pedang Kayu</item>
+        <item>Pedang Besi</item>
+        <item>Pedang Baja</item>
+        <item>Pedang Api</item>
+        <item>Pedang Naga</item>
+        <item>Baju Kain</item>
+        <item>Baju Kulit</item>
+        <item>Zirah Besi</item>
+        <item>Zirah Baja</item>
+        <item>Zirah Naga</item>
+    </string-array>
+
+    <string-array name="skill_names">
+        <item>Nova</item>
+        <item>Tebasan Lebar</item>
+        <item>Panah Api</item>
+        <item>Penyembuh</item>
+        <item>Perisai</item>
+        <item>Gempa</item>
+        <item>Tubuh Kuat</item>
+        <item>Tenaga</item>
+        <item>Langkah Ringan</item>
+        <item>Mata Tajam</item>
+        <item>Pemulihan</item>
+        <item>Pemburu Harta</item>
+    </string-array>
+
+    <string-array name="skill_descs">
+        <item>Ledakan energi di sekelilingmu.</item>
+        <item>Tebasan setengah lingkaran ke arah yang kamu hadapi.</item>
+        <item>Panah api melesat lurus dan membakar musuh pertama yang kena.</item>
+        <item>Memulihkan sepertiga nyawa.</item>
+        <item>Kebal selama tiga detik.</item>
+        <item>Tanah bergetar di area luas dan musuh terpaku sebentar.</item>
+        <item>Nyawa maksimal bertambah 30.</item>
+        <item>Serangan bertambah 4.</item>
+        <item>Langkahmu 10 persen lebih cepat.</item>
+        <item>Peluang 15 persen untuk serangan kritis dengan damage dua kali lipat.</item>
+        <item>Nyawa pulih 1 tiap detik.</item>
+        <item>Emas dari musuh bertambah 25 persen.</item>
+    </string-array>
+
+    <string-array name="enemy_names">
+        <item>Slime</item>
+        <item>Goblin</item>
+        <item>Serigala</item>
+        <item>Laba-laba</item>
+        <item>Kelelawar</item>
+        <item>Kalajengking</item>
+        <item>Mumi</item>
+        <item>Slime Es</item>
+        <item>Serigala Es</item>
+        <item>Golem Es</item>
+    </string-array>
+
+    <string-array name="boss_names">
+        <item>Raja Slime</item>
+        <item>Ratu Laba-laba</item>
+        <item>Firaun Pasir</item>
+        <item>Raja Es</item>
+    </string-array>
+
+    <string-array name="npc_names">
+        <item>Tetua Arga</item>
+        <item>Bayu si Pemburu</item>
+        <item>Sari si Pedagang</item>
+        <item>Tabib Laras</item>
+    </string-array>
+
+    <string-array name="side_titles">
+        <item>Bulu Serigala</item>
+        <item>Gurun Berduri</item>
+        <item>Jaring di Hutan</item>
+    </string-array>
+
+    <string-array name="side_descs">
+        <item>Kalahkan 6 serigala untuk Bayu.</item>
+        <item>Kalahkan 5 kalajengking di gurun untuk Sari.</item>
+        <item>Kalahkan 6 laba-laba di hutan untuk Tabib Laras.</item>
+    </string-array>
+
+    <string-array name="main_objectives">
+        <item>Bicara dengan Tetua Arga di desa.</item>
+        <item>Kalahkan Raja Slime di padang rumput.</item>
+        <item>Kembali ke Tetua Arga.</item>
+        <item>Kalahkan Ratu Laba-laba di hutan lebat.</item>
+        <item>Kembali ke Tetua Arga.</item>
+        <item>Kalahkan Firaun Pasir di gurun.</item>
+        <item>Kembali ke Tetua Arga.</item>
+        <item>Kalahkan Raja Es di tanah bersalju.</item>
+        <item>Kembali ke Tetua Arga.</item>
+        <item>Misi utama selesai. Jelajahi dunia sesukamu.</item>
+    </string-array>
+
+    <!-- Tetua Arga -->
+    <string-array name="dlg_elder_0">
+        <item>Syukurlah ada yang datang. Empat penguasa liar menguasai tanah di luar desa ini.</item>
+        <item>Sudah tiga musim ladang tak bisa dipanen, dan para pedagang berhenti lewat.</item>
+        <item>Mulailah dari Raja Slime di padang rumput sebelah timur laut. Dia yang paling lemah dari keempatnya.</item>
+    </string-array>
+    <string-array name="dlg_elder_wait">
+        <item>%1$s masih berkeliaran di luar sana. Kembalilah setelah dia tumbang.</item>
+    </string-array>
+    <string-array name="dlg_elder_2">
+        <item>Raja Slime tumbang? Aku hampir tidak percaya.</item>
+        <item>Ini upah dari warga desa. Pakai untuk bekal.</item>
+        <item>Berikutnya Ratu Laba-laba. Dia bersarang di hutan lebat di barat daya, dan bisanya tidak main-main.</item>
+    </string-array>
+    <string-array name="dlg_elder_4">
+        <item>Hutan kembali sunyi. Anak-anak sudah berani bermain di tepi desa lagi.</item>
+        <item>Sekarang Firaun Pasir. Dia tidur di gurun sebelah timur, dibungkus kain yang tidak pernah lapuk.</item>
+    </string-array>
+    <string-array name="dlg_elder_6">
+        <item>Gurun sudah aman? Kamu lebih tangguh dari semua prajurit yang pernah kami kirim.</item>
+        <item>Tinggal satu. Raja Es menunggu di tanah bersalju barat laut. Udara di sana bisa membekukan pedang, jadi jangan sampai kehabisan nyawa.</item>
+    </string-array>
+    <string-array name="dlg_elder_8">
+        <item>Embun beku di ujung hutan mulai mencair. Kamu berhasil.</item>
+        <item>Desa ini berutang padamu seumur hidup. Terimalah zirah ini, dibuat dari sisik naga yang diwariskan keluarga kami.</item>
+        <item>Dunia di luar desa masih luas. Pergilah ke mana pun kamu mau.</item>
+    </string-array>
+    <string-array name="dlg_elder_done">
+        <item>Kamu selalu diterima di sini. Mampirlah kapan saja.</item>
+    </string-array>
+
+    <!-- Bayu si Pemburu: Bulu Serigala -->
+    <string-array name="dlg_side0_offer">
+        <item>Serigala makin berani mendekati desa.</item>
+        <item>Kalau kamu bisa menumbangkan 6 ekor, aku beri upah. Kulitnya laku di pasar.</item>
+    </string-array>
+    <string-array name="dlg_side0_progress">
+        <item>Baru %1$d dari %2$d serigala. Cari di padang rumput dan hutan.</item>
+    </string-array>
+    <string-array name="dlg_side0_done">
+        <item>Enam ekor! Kamu memang cepat.</item>
+        <item>Ini bagianmu.</item>
+    </string-array>
+    <string-array name="dlg_side0_after">
+        <item>Kalau ketemu serigala lagi, biarkan saja. Kamu sudah cukup berjasa.</item>
+    </string-array>
+
+    <!-- Sari si Pedagang: Gurun Berduri -->
+    <string-array name="dlg_side1_offer">
+        <item>Aku butuh sengat kalajengking untuk bahan obat. Lima ekor sudah cukup.</item>
+        <item>Mereka ada di gurun. Hati-hati, capitnya cepat.</item>
+    </string-array>
+    <string-array name="dlg_side1_progress">
+        <item>Sengatnya baru %1$d dari %2$d. Gurun ada di sebelah timur.</item>
+    </string-array>
+    <string-array name="dlg_side1_done">
+        <item>Lima sengat, bagus sekali. Ini hadiahnya.</item>
+        <item>Lihat juga daganganku kalau mau.</item>
+    </string-array>
+    <string-array name="dlg_side1_after">
+        <item>Barang baru datang tiap pagi. Silakan lihat.</item>
+    </string-array>
+
+    <!-- Tabib Laras: Jaring di Hutan -->
+    <string-array name="dlg_side2_offer">
+        <item>Aku mencari jaring laba-laba hutan untuk membalut luka.</item>
+        <item>Enam ekor laba-laba cukup. Mereka ada di hutan barat daya.</item>
+    </string-array>
+    <string-array name="dlg_side2_progress">
+        <item>Baru %1$d dari %2$d laba-laba. Hutan yang rimbun ada di barat daya.</item>
+    </string-array>
+    <string-array name="dlg_side2_done">
+        <item>Jaringnya cukup untuk sebulan. Terima kasih.</item>
+        <item>Ini zirah titipan seorang prajurit. Pakailah.</item>
+    </string-array>
+    <string-array name="dlg_side2_after">
+        <item>Datanglah kalau lukamu parah. Aku selalu di sini.</item>
+    </string-array>
+</resources>

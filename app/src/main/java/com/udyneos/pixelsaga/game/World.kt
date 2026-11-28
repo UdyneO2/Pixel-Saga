@@ -1,6 +1,10 @@
 package com.udyneos.pixelsaga.game
 
+import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.hypot
+import kotlin.math.sin
 
 enum class Tile(val solid: Boolean) {
     GRASS(false),
@@ -11,6 +15,7 @@ enum class Tile(val solid: Boolean) {
     TREE(true),
     ROCK(true),
     WALL(true),
+    SNOW(false),
 }
 
 object Noise {
@@ -55,7 +60,7 @@ object Noise {
 
 /**
  * Dunia tak terbatas. Kota di sekitar (0,0) selalu sama,
- * di luar itu bentuknya ditentukan seed.
+ * di luar itu bentuknya ditentukan seed. Empat biome: padang, hutan, gurun, salju.
  */
 class World(val seed: Long) {
     companion object {
@@ -97,7 +102,7 @@ class World(val seed: Long) {
             val e = it.next()
             val cx = (e.key shr 32).toInt()
             val cy = e.key.toInt()
-            if (kotlin.math.abs(cx - centerCx) > keep || kotlin.math.abs(cy - centerCy) > keep) it.remove()
+            if (abs(cx - centerCx) > keep || abs(cy - centerCy) > keep) it.remove()
         }
         lastKey = Long.MIN_VALUE
         lastChunk = null
@@ -114,23 +119,40 @@ class World(val seed: Long) {
         return data
     }
 
+    private fun inVillage(x: Int, y: Int) = abs(x) <= VILLAGE_X && abs(y) <= VILLAGE_Y
+
+    /** Biome ditentukan oleh kelembapan dan suhu. Dekat kota selalu padang atau hutan. */
+    fun biomeAt(x: Int, y: Int): Biome {
+        if (inVillage(x, y)) return Biome.VILLAGE
+        val near = (1f - hypot(x.toFloat(), y.toFloat()) / 60f).coerceIn(0f, 1f)
+        val moisture = Noise.fbm(seed + 7777L, x / 40f + 100f, y / 40f + 100f).let { it * (1f - near) + 0.5f * near }
+        val temp = Noise.fbm(seed + 3333L, x / 70f + 300f, y / 70f + 300f) + near * 0.4f
+        return when {
+            temp < 0.36f -> Biome.SNOW
+            moisture < 0.35f -> Biome.DESERT
+            moisture > 0.60f -> Biome.FOREST
+            else -> Biome.PLAINS
+        }
+    }
+
     private fun generateTile(x: Int, y: Int): Tile {
-        val ax = kotlin.math.abs(x)
-        val ay = kotlin.math.abs(y)
+        if (inVillage(x, y)) return villageTile(x, y)
 
-        if (ax <= VILLAGE_X && ay <= VILLAGE_Y) return villageTile(x, y)
-
-        val inVillageZone = ax <= VILLAGE_X + 8 && ay <= VILLAGE_Y + 8
+        val inVillageZone = abs(x) <= VILLAGE_X + 8 && abs(y) <= VILLAGE_Y + 8
         val elevation = Noise.fbm(seed, x / 24f, y / 24f)
-        val moisture = Noise.fbm(seed + 7777L, x / 40f + 100f, y / 40f + 100f)
         val r = Noise.hash(seed * 31L + 7L, x, y)
 
         if (elevation < 0.30f) return if (inVillageZone) Tile.GRASS else Tile.WATER
         if (elevation < 0.34f) return if (inVillageZone) Tile.GRASS else Tile.SAND
 
-        return when {
-            moisture < 0.35f -> if (r < 0.06f) Tile.ROCK else Tile.SAND
-            moisture > 0.60f -> if (r < 0.25f) Tile.TREE else Tile.DARK_GRASS
+        return when (biomeAt(x, y)) {
+            Biome.DESERT -> if (r < 0.06f) Tile.ROCK else Tile.SAND
+            Biome.FOREST -> if (r < 0.25f) Tile.TREE else Tile.DARK_GRASS
+            Biome.SNOW -> when {
+                r < 0.07f -> Tile.TREE
+                r < 0.09f -> Tile.ROCK
+                else -> Tile.SNOW
+            }
             else -> when {
                 r < 0.04f -> Tile.TREE
                 r < 0.06f -> Tile.ROCK
@@ -147,7 +169,7 @@ class World(val seed: Long) {
         val houseY = (y in -6..-4) || (y in 4..6)
         if (houseX && houseY) return Tile.WALL
         // Pagar pohon di tepi kota, dengan celah di jalan.
-        val edge = kotlin.math.abs(x) == VILLAGE_X || kotlin.math.abs(y) == VILLAGE_Y
+        val edge = abs(x) == VILLAGE_X || abs(y) == VILLAGE_Y
         if (edge && Noise.hash(seed, x, y) < 0.55f) return Tile.TREE
         return Tile.GRASS
     }
@@ -174,5 +196,29 @@ class World(val seed: Long) {
             }
         }
         return out
+    }
+
+    /**
+     * Cari titik datar di biome tertentu, mulai dari (startX, startY) dan melebar ke luar.
+     * Dipakai untuk menaruh boss. Hasilnya tetap untuk satu seed.
+     */
+    fun findBiomeSpot(biome: Biome, startX: Int, startY: Int): Pair<Float, Float> {
+        var r = 0
+        while (r <= 400) {
+            val steps = if (r == 0) 1 else 16
+            for (k in 0 until steps) {
+                val a = k * 6.2831855f / steps
+                val x = startX + (r * cos(a)).toInt()
+                val y = startY + (r * sin(a)).toInt()
+                if (biomeAt(x, y) != biome) continue
+                var open = true
+                loop@ for (dy in -2..2) for (dx in -2..2) {
+                    if (isSolid(x + dx, y + dy)) { open = false; break@loop }
+                }
+                if (open) return Pair(x + 0.5f, y + 0.5f)
+            }
+            r += 5
+        }
+        return Pair(startX + 0.5f, startY + 0.5f)
     }
 }
