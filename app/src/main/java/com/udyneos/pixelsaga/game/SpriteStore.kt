@@ -83,6 +83,9 @@ class SpriteStore(private val context: Context) {
             Tile.SAND -> {
                 val base = 0xFFDCC58B.toInt(); b.fill(base); speckle(b, base, rnd, 20, 0.85f, 1.1f)
             }
+            Tile.SNOW -> {
+                val base = 0xFFEEF3F8.toInt(); b.fill(base); speckle(b, base, rnd, 18, 0.88f, 1.0f)
+            }
             Tile.PATH -> {
                 val base = 0xFFA98B5E.toInt(); b.fill(base); speckle(b, base, rnd, 26, 0.8f, 1.15f)
             }
